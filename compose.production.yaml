@@ -1,0 +1,37 @@
+services:
+  guildhall:
+    image: guildhall:latest
+    volumes:
+      - guildhall-data:/app/data
+    environment:
+      DATABASE_PATH: /app/data/guildhall.db
+      PUBLIC_URL: https://guildhall.todi.wtf
+      TWITCH_BOT_USERNAME: ${TWITCH_BOT_USERNAME}
+      TWITCH_BOT_TOKEN: ${TWITCH_BOT_TOKEN}
+      TWITCH_CHANNELS: ${TWITCH_CHANNELS}
+      TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID}
+      TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET}
+      OAUTH_PRIVATE_KEY_JWK: ${OAUTH_PRIVATE_KEY_JWK}
+    deploy:
+      labels:
+        - "traefik.http.middlewares.guildhall-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.middlewares.guildhall-https-redirect.redirectscheme.permanent=true"
+        - "traefik.http.routers.guildhall-http.rule=Host(`guildhall.todi.wtf`)"
+        - "traefik.http.routers.guildhall-http.entrypoints=http"
+        - "traefik.http.routers.guildhall-http.middlewares=guildhall-https-redirect"
+        - "traefik.http.routers.guildhall-https.rule=Host(`guildhall.todi.wtf`)"
+        - "traefik.http.routers.guildhall-https.entrypoints=https"
+        - "traefik.http.routers.guildhall-https.tls=true"
+        - "traefik.http.routers.guildhall-https.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.guildhall-https.loadbalancer.server.port=3100"
+        - "traefik.http.services.guildhall-https.loadbalancer.server.scheme=http"
+    networks:
+      - "traefik-public"
+      - "default"
+
+volumes:
+  guildhall-data:
+
+networks:
+  traefik-public:
+    external: true

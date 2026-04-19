@@ -1,0 +1,23 @@
+{
+  "name": "rpg-actor-guildhall",
+  "version": "0.1.0",
+  "description": "Twitch guildhall overlay - rpg.actor characters idle, battle, and rank up on stream",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "@atproto/jwk-jose": "^0.1.11",
+    "@atproto/oauth-client-node": "^0.3.17",
+    "@hono/node-server": "^1.13.0",
+    "hono": "^4.7.0",
+    "tmi.js": "^1.8.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "@types/node": "^22.10.0",
+    "@types/tmi.js": "^1.8.6",
+    "typescript": "^5.7.0"
+  }
+}

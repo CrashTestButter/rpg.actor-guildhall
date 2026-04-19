@@ -1,0 +1,20 @@
+services:
+  guildhall:
+    build: .
+    ports:
+      - "3100:3100"
+    volumes:
+      - guildhall-data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/guildhall.db
+      - PUBLIC_URL=http://localhost:3100
+      - TWITCH_BOT_USERNAME=${TWITCH_BOT_USERNAME}
+      - TWITCH_BOT_TOKEN=${TWITCH_BOT_TOKEN}
+      - TWITCH_CHANNELS=${TWITCH_CHANNELS}
+      - TWITCH_CLIENT_ID=${TWITCH_CLIENT_ID}
+      - TWITCH_CLIENT_SECRET=${TWITCH_CLIENT_SECRET}
+      - OAUTH_PRIVATE_KEY_JWK=${OAUTH_PRIVATE_KEY_JWK}
+    restart: unless-stopped
+
+volumes:
+  guildhall-data:
